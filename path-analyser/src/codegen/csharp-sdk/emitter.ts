@@ -190,7 +190,10 @@ function renderScenarioTest(
         if (method === 'DeployResourcesFromFilesAsync') {
           const resources = multipart.files.resources;
           const filesExpr = renderFileArray(resources);
-          const tenantExpr = renderTenantExpr(multipart.fields.tenantId, sentinelLocals.get('tenantId'));
+          const tenantExpr = renderTenantExpr(
+            multipart.fields.tenantId,
+            sentinelLocals.get('tenantId'),
+          );
           body.push(`          var resourceFiles = ${filesExpr};`);
           body.push(`          await Client.${method}(resourceFiles, ${tenantExpr});`);
         } else if (emptyDocumentFiles) {
@@ -206,7 +209,9 @@ function renderScenarioTest(
           body.push(`          }`);
           body.push(`          await Client.${method}(content${idx + 1});`);
         } else {
-          body.push(`          using var content${idx + 1} = BuildMultipart(${fieldsVar}, ${filesVar});`);
+          body.push(
+            `          using var content${idx + 1} = BuildMultipart(${fieldsVar}, ${filesVar});`,
+          );
           body.push(`          await Client.${method}(content${idx + 1});`);
         }
         body.push('        });');
@@ -218,9 +223,14 @@ function renderScenarioTest(
       if (method === 'DeployResourcesFromFilesAsync') {
         const resources = multipart.files.resources;
         const filesExpr = renderFileArray(resources);
-        const tenantExpr = renderTenantExpr(multipart.fields.tenantId, sentinelLocals.get('tenantId'));
+        const tenantExpr = renderTenantExpr(
+          multipart.fields.tenantId,
+          sentinelLocals.get('tenantId'),
+        );
         body.push(`        var resourceFiles = ${filesExpr};`);
-        body.push(`        var result${idx + 1} = await Client.${method}(resourceFiles, ${tenantExpr});`);
+        body.push(
+          `        var result${idx + 1} = await Client.${method}(resourceFiles, ${tenantExpr});`,
+        );
       } else if (emptyDocumentFiles) {
         body.push(`        using var content${idx + 1} = new MultipartFormDataContent();`);
         body.push(
@@ -234,7 +244,9 @@ function renderScenarioTest(
         body.push(`        }`);
         body.push(`        var result${idx + 1} = await Client.${method}(content${idx + 1});`);
       } else {
-        body.push(`        using var content${idx + 1} = BuildMultipart(${fieldsVar}, ${filesVar});`);
+        body.push(
+          `        using var content${idx + 1} = BuildMultipart(${fieldsVar}, ${filesVar});`,
+        );
         body.push(`        var result${idx + 1} = await Client.${method}(content${idx + 1});`);
       }
 

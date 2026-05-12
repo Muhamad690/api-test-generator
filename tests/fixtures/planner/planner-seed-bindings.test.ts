@@ -30,6 +30,10 @@ function scenarioOf(partial: Partial<EndpointScenario>): EndpointScenario {
   };
 }
 
+function placeholder(name: string): string {
+  return `\${${name}}`;
+}
+
 describe('computeSeedBindings (#136)', () => {
   describe("establisher's own base scenario echoes input in response", () => {
     it('lists the body-input binding even when the same step extracts it', () => {
@@ -48,7 +52,10 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/v2/users',
             expect: { status: 201 },
             bodyKind: 'json',
-            bodyTemplate: { username: '${usernameVar}', password: '${passwordVar}' },
+            bodyTemplate: {
+              username: placeholder('usernameVar'),
+              password: placeholder('passwordVar'),
+            },
             extract: [{ fieldPath: 'username', bind: 'usernameVar', semantic: 'Username' }],
           },
         ],
@@ -80,7 +87,7 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/v2/users',
             expect: { status: 201 },
             bodyKind: 'json',
-            bodyTemplate: { username: '${usernameVar}' },
+            bodyTemplate: { username: placeholder('usernameVar') },
             extract: [{ fieldPath: 'username', bind: 'usernameVar' }],
           },
           {
@@ -113,7 +120,10 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/v2/users',
             expect: { status: 201 },
             bodyKind: 'json',
-            bodyTemplate: { username: '${usernameVar}', tenantId: '${tenantIdVar}' },
+            bodyTemplate: {
+              username: placeholder('usernameVar'),
+              tenantId: placeholder('tenantIdVar'),
+            },
           },
         ],
       });
@@ -154,7 +164,7 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/v2/documents',
             expect: { status: 201 },
             bodyKind: 'multipart',
-            multipartTemplate: { fileName: '${fileNameVar}' },
+            multipartTemplate: { fileName: placeholder('fileNameVar') },
           },
         ],
       });
@@ -177,7 +187,7 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/x',
             expect: { status: 201 },
             bodyKind: 'json',
-            bodyTemplate: { b: '${bVar}', a: '${aVar}' },
+            bodyTemplate: { b: placeholder('bVar'), a: placeholder('aVar') },
           },
           {
             operationId: 'op2',
@@ -185,7 +195,7 @@ describe('computeSeedBindings (#136)', () => {
             pathTemplate: '/y',
             expect: { status: 201 },
             bodyKind: 'json',
-            bodyTemplate: { c: '${cVar}', a: '${aVar}' },
+            bodyTemplate: { c: placeholder('cVar'), a: placeholder('aVar') },
           },
         ],
       });
